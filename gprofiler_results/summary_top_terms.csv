@@ -1,0 +1,41 @@
+method,cluster,n_genes,source,term_id,term_name,p_value,intersection_size
+baseline,14,60,GO:BP,GO:0048522,positive regulation of cellular process,2.7134853620557953e-12,47
+baseline,14,60,GO:BP,GO:0048518,positive regulation of biological process,9.722088322239843e-12,47
+baseline,14,60,GO:BP,GO:0006468,protein phosphorylation,9.722088322239843e-12,24
+baseline,14,60,GO:BP,GO:0006796,phosphate-containing compound metabolic process,1.3017131124933257e-11,31
+baseline,14,60,GO:BP,GO:0006793,phosphorus metabolic process,1.3017131124933257e-11,31
+baseline,14,60,GO:BP,GO:0016310,phosphorylation,2.1980279394917054e-11,24
+baseline,14,60,GO:MF,GO:0004674,protein serine/threonine kinase activity,1.2546483130633187e-10,17
+baseline,14,60,GO:MF,GO:0004672,protein kinase activity,1.2546483130633187e-10,19
+baseline,14,60,GO:MF,GO:0016301,kinase activity,5.759997041283972e-10,20
+baseline,14,60,GO:MF,GO:0016773,"phosphotransferase activity, alcohol group as acceptor",7.560674274299411e-10,19
+directedlap,8,35,GO:BP,GO:0006793,phosphorus metabolic process,7.270571512603435e-06,18
+directedlap,8,35,GO:BP,GO:0006796,phosphate-containing compound metabolic process,7.270571512603435e-06,18
+directedlap,8,35,GO:MF,GO:0036094,small molecule binding,8.227798076666706e-05,26
+directedlap,8,35,GO:MF,GO:0043167,ion binding,8.227798076666706e-05,26
+directedlap,8,35,GO:BP,GO:0006468,protein phosphorylation,0.000236250886243813,12
+directedlap,8,35,GO:BP,GO:0016310,phosphorylation,0.000320244515918399,12
+directedlap,8,35,GO:BP,GO:0048522,positive regulation of cellular process,0.000320244515918399,24
+directedlap,8,35,GO:BP,GO:0051239,regulation of multicellular organismal process,0.00037810466268682955,17
+directedlap,8,35,GO:BP,GO:0140274,repair of kinetochore microtubule attachment defect,0.0004928571687828926,2
+directedlap,8,35,GO:BP,GO:0140273,repair of mitotic kinetochore microtubule attachment defect,0.0004928571687828926,2
+infomap,1,44,GO:BP,GO:0006468,protein phosphorylation,9.796690154893744e-13,22
+infomap,1,44,GO:BP,GO:0016310,phosphorylation,2.2444187348618087e-12,22
+infomap,1,44,GO:BP,GO:0006793,phosphorus metabolic process,2.665334376804785e-11,26
+infomap,1,44,GO:BP,GO:0006796,phosphate-containing compound metabolic process,2.665334376804785e-11,26
+infomap,1,44,GO:MF,GO:0004674,protein serine/threonine kinase activity,6.372034951156495e-11,15
+infomap,1,44,GO:MF,GO:0004672,protein kinase activity,6.372034951156495e-11,17
+infomap,1,44,GO:MF,GO:0016301,kinase activity,9.512444419758593e-11,18
+infomap,1,44,GO:MF,GO:0016773,"phosphotransferase activity, alcohol group as acceptor",1.9507811819821388e-10,17
+infomap,1,44,KEGG,KEGG:04110,Cell cycle,3.005295983327903e-10,12
+infomap,1,44,GO:MF,GO:0016772,"transferase activity, transferring phosphorus-containing groups",8.63342081627819e-10,18
+prime_nonprime,0,61,GO:BP,GO:0006468,protein phosphorylation,2.6488269324262946e-14,27
+prime_nonprime,0,61,GO:BP,GO:0006796,phosphate-containing compound metabolic process,4.479128802034493e-14,34
+prime_nonprime,0,61,GO:BP,GO:0006793,phosphorus metabolic process,4.479128802034493e-14,34
+prime_nonprime,0,61,GO:BP,GO:0016310,phosphorylation,4.479128802034493e-14,27
+prime_nonprime,0,61,GO:BP,GO:0048522,positive regulation of cellular process,2.111933009357156e-13,48
+prime_nonprime,0,61,GO:BP,GO:0048518,positive regulation of biological process,2.212318174321355e-13,49
+prime_nonprime,0,61,GO:MF,GO:0004674,protein serine/threonine kinase activity,1.2492370216161164e-11,18
+prime_nonprime,0,61,GO:MF,GO:0004672,protein kinase activity,1.5207686591173554e-11,20
+prime_nonprime,0,61,GO:MF,GO:0016301,kinase activity,8.490181145487864e-11,21
+prime_nonprime,0,61,GO:MF,GO:0016773,"phosphotransferase activity, alcohol group as acceptor",1.0590422424730967e-10,20
