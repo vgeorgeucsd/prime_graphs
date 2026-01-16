@@ -1,0 +1,33 @@
+name: prime-gr
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  # Core language
+  - python=3.10
+
+  # Numerical stack
+  - numpy
+  - scipy
+  - pandas
+
+  # Graphs & clustering
+  - networkx
+  - scikit-learn
+
+  # I/O & utilities
+  - requests
+
+  # Infomap (C++ core + Python bindings)
+  - infomap
+
+  # Optional but useful
+  - matplotlib
+  - seaborn
+
+  # For development / debugging
+  - ipython
+
+  # Pip fallback (kept minimal)
+  - pip
+
