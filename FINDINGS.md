@@ -1,3 +1,55 @@
+(prime-gr) user@Razer prime_graphs $ cat perturb_results/summary.csv
+method,n_tf_programs,n_target_programs,edges_mapped,mean_max_frac_loss_per_tf,mean_mean_frac_loss_per_tf,overall_max_frac_loss,pairs_ge_0.1,pairs_ge_0.25,pairs_ge_0.5
+infomap,12,13,353,0.9884848484848484,0.08333333333333331,1.0,15,14,14
+prime_role_split,14,14,353,0.9497755331088664,0.07142857142857141,1.0,16,16,14
+baseline,14,13,353,0.6497571269310399,0.07142857142857142,1.0,23,23,17
+directedlap,15,15,353,0.4946367715052697,0.06666666666666667,1.0,29,26,17
+(prime-gr) user@Razer prime_graphs $ head perturb_results/perturb_prime_role_split_tf_programs.csv
+TF_program,n_targets_loss_ge_0.1,n_targets_loss_ge_0.25,n_targets_loss_ge_0.5,max_frac_loss,mean_frac_loss
+TFc0,3,3,1,0.9938271604938271,0.12077120410453743
+TFc1,1,1,1,1.0,0.07142857142857142
+TFc3,1,1,1,1.0,0.07142857142857142
+TFc4,1,1,1,1.0,0.07142857142857142
+TFc5,1,1,1,1.0,0.07142857142857142
+TFc6,1,1,1,1.0,0.07142857142857142
+TFc7,1,1,1,1.0,0.07142857142857142
+TFc8,1,1,1,0.6666666666666666,0.047619047619047616
+TFc9,1,1,1,1.0,0.07164902998236332
+(prime-gr) user@Razer prime_graphs $ head perturb_results/perturb_baseline_tf_programs.csv
+TF_program,n_targets_loss_ge_0.1,n_targets_loss_ge_0.25,n_targets_loss_ge_0.5,max_frac_loss,mean_frac_loss
+TFc0,1,1,1,0.5,0.038718806277334705
+TFc1,1,1,1,0.6666666666666666,0.05153931909784752
+TFc2,1,1,1,0.6666666666666666,0.05128205128205128
+TFc3,1,1,1,0.7,0.05384615384615384
+TFc5,1,1,1,1.0,0.07718034473887317
+TFc6,1,1,1,1.0,0.07718034473887317
+TFc7,1,1,1,0.75,0.05794957550810394
+TFc8,1,1,1,0.6666666666666666,0.05128205128205128
+TFc9,1,1,1,0.5,0.038461538461538464
+(prime-gr) user@Razer prime_graphs $ head perturb_results/perturb_infomap_tf_programs.csv 
+TF_program,n_targets_loss_ge_0.1,n_targets_loss_ge_0.25,n_targets_loss_ge_0.5,max_frac_loss,mean_frac_loss
+TFc1,1,1,1,0.8618181818181818,0.06629370629370629
+TFc2,3,2,2,1.0,0.12489510489510489
+TFc3,2,2,2,1.0,0.1165034965034965
+TFc6,1,1,1,1.0,0.07692307692307693
+TFc7,1,1,1,1.0,0.07692307692307693
+TFc8,1,1,1,1.0,0.07692307692307693
+TFc9,1,1,1,1.0,0.07692307692307693
+TFc10,1,1,1,1.0,0.07692307692307693
+TFc11,1,1,1,1.0,0.07692307692307693
+(prime-gr) user@Razer prime_graphs $ head perturb_results/perturb_directedlap_tf_programs.csv 
+TF_program,n_targets_loss_ge_0.1,n_targets_loss_ge_0.25,n_targets_loss_ge_0.5,max_frac_loss,mean_frac_loss
+TFc0,1,1,1,0.6,0.04158730158730159
+TFc1,1,1,0,0.45454545454545453,0.0303030303030303
+TFc2,1,1,1,1.0,0.06666666666666667
+TFc3,1,1,0,0.3333333333333333,0.02222222222222222
+TFc4,1,1,1,0.6666666666666666,0.04444444444444444
+TFc5,1,1,1,0.5,0.03333333333333333
+TFc6,1,1,1,0.75,0.05
+TFc7,1,1,0,0.25,0.016666666666666666
+TFc8,14,14,10,0.9447852760736196,0.5511873706645646
+(prime-gr) user@Razer prime_graphs $ 
+
 Excellent — these results are very informative. This experiment finally exposes the value-add of the prime role split, but in a different axis than enrichment. Let me walk you through what’s genuinely interesting here and how to interpret it correctly.
 
 Big picture: what Experiment 2 actually measures
