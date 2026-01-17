@@ -1,6 +1,7 @@
 background,method,cluster,n_genes,status,ot_mean,ot_median,n_targets_scored,select_by,source,term_id,term_name,p_value,intersection_size
 targets_all,baseline,14,60,NO_TERMS_RETURNED,0.4805471113882303,0.4692132946247611,60,ot_mean,,,,,
 targets_all,prime_nonprime,0,61,NO_TERMS_RETURNED,0.4709426650626011,0.464094769466777,61,ot_mean,,,,,
+targets_all,prime_primecopy,0,61,NO_TERMS_RETURNED,0.4709426650626011,0.464094769466777,61,ot_mean,,,,,
 targets_all,directedlap,8,35,NO_TERMS_RETURNED,0.4611125604120366,0.4619748183558772,35,ot_mean,,,,,
 targets_all,infomap,1,44,NO_TERMS_RETURNED,0.4755841598537102,0.4727815452471199,44,ot_mean,,,,,
 targets_all,infomap,2,21,NO_TERMS_RETURNED,0.4627838431852014,0.4621642780203869,21,ot_mean,,,,,

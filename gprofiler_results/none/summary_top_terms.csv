@@ -19,6 +19,16 @@ none,prime_nonprime,0,61,OK,0.4709426650626011,0.464094769466777,61,ot_mean,GO:M
 none,prime_nonprime,0,61,OK,0.4709426650626011,0.464094769466777,61,ot_mean,GO:MF,GO:0004672,protein kinase activity,1.5207686591173554e-11,20
 none,prime_nonprime,0,61,OK,0.4709426650626011,0.464094769466777,61,ot_mean,GO:MF,GO:0016301,kinase activity,8.490181145487864e-11,21
 none,prime_nonprime,0,61,OK,0.4709426650626011,0.464094769466777,61,ot_mean,GO:MF,GO:0016773,"phosphotransferase activity, alcohol group as acceptor",1.0590422424730967e-10,20
+none,prime_primecopy,0,61,OK,0.4709426650626011,0.464094769466777,61,ot_mean,GO:BP,GO:0006468,protein phosphorylation,2.6488269324262946e-14,27
+none,prime_primecopy,0,61,OK,0.4709426650626011,0.464094769466777,61,ot_mean,GO:BP,GO:0006796,phosphate-containing compound metabolic process,4.479128802034493e-14,34
+none,prime_primecopy,0,61,OK,0.4709426650626011,0.464094769466777,61,ot_mean,GO:BP,GO:0006793,phosphorus metabolic process,4.479128802034493e-14,34
+none,prime_primecopy,0,61,OK,0.4709426650626011,0.464094769466777,61,ot_mean,GO:BP,GO:0016310,phosphorylation,4.479128802034493e-14,27
+none,prime_primecopy,0,61,OK,0.4709426650626011,0.464094769466777,61,ot_mean,GO:BP,GO:0048522,positive regulation of cellular process,2.111933009357156e-13,48
+none,prime_primecopy,0,61,OK,0.4709426650626011,0.464094769466777,61,ot_mean,GO:BP,GO:0048518,positive regulation of biological process,2.212318174321355e-13,49
+none,prime_primecopy,0,61,OK,0.4709426650626011,0.464094769466777,61,ot_mean,GO:MF,GO:0004674,protein serine/threonine kinase activity,1.2492370216161164e-11,18
+none,prime_primecopy,0,61,OK,0.4709426650626011,0.464094769466777,61,ot_mean,GO:MF,GO:0004672,protein kinase activity,1.5207686591173554e-11,20
+none,prime_primecopy,0,61,OK,0.4709426650626011,0.464094769466777,61,ot_mean,GO:MF,GO:0016301,kinase activity,8.490181145487864e-11,21
+none,prime_primecopy,0,61,OK,0.4709426650626011,0.464094769466777,61,ot_mean,GO:MF,GO:0016773,"phosphotransferase activity, alcohol group as acceptor",1.0590422424730967e-10,20
 none,directedlap,8,35,OK,0.4611125604120366,0.4619748183558772,35,ot_mean,GO:BP,GO:0006793,phosphorus metabolic process,7.270571512603435e-06,18
 none,directedlap,8,35,OK,0.4611125604120366,0.4619748183558772,35,ot_mean,GO:BP,GO:0006796,phosphate-containing compound metabolic process,7.270571512603435e-06,18
 none,directedlap,8,35,OK,0.4611125604120366,0.4619748183558772,35,ot_mean,GO:MF,GO:0036094,small molecule binding,8.227798076666706e-05,26

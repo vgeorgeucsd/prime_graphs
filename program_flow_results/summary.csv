@@ -1,0 +1,5 @@
+method,n_tf_programs,n_target_programs,total_edges_mapped,mean_top1_mass,mean_row_entropy,top_pair,top_pair_edges
+prime_role_split,14,14,353,0.9608125819134994,0.08740452772199762,TFc0->Tc0,322
+infomap,12,13,353,0.9190721649484536,0.14950890349834364,TFc1->Tc1,237
+directedlap,15,15,353,0.9108791105622539,0.2724446816100092,TFc8->Tc8,154
+baseline,14,13,353,0.877995391705069,0.27287027184424517,TFc14->Tc14,292

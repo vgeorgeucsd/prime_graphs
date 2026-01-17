@@ -34,10 +34,10 @@ GPROFILER_GOST_PROFILE = "https://biit.cs.ut.ee/gprofiler/api/gost/profile"
 METHOD_TO_COL = {
     "baseline": "baseline_cluster",
     "prime_nonprime": "prime_cluster_nonprime",
+    "prime_primecopy": "prime_cluster_primecopy",   # <-- NEW
     "directedlap": "directedlap_cluster",
     "infomap": "infomap_cluster",
 }
-
 
 # -------------------------
 # IO helpers

@@ -32,6 +32,7 @@ except Exception as e:
 METHOD_COLUMNS = [
     ("baseline", "baseline_cluster"),
     ("prime_nonprime", "prime_cluster_nonprime"),
+    ("prime_primecopy", "prime_cluster_primecopy"),  # NEW
     ("directedlap", "directedlap_cluster"),
     ("infomap", "infomap_cluster"),
 ]

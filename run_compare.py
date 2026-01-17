@@ -132,6 +132,8 @@ def main():
     ap.add_argument("--no-match-k", action="store_true", help="Do NOT match spectral K to Infomap module count")
     ap.add_argument("--alpha", type=float, default=0.85, help="Teleport alpha for directed Laplacian")
     ap.add_argument("--seed", type=int, default=7, help="Random seed")
+    ap.add_argument("--save-edges", action="store_true", help="Save filtered TF->target edge list used in the run")
+
     args = ap.parse_args()
 
     cache_dir = Path(args.cache_dir)
@@ -179,6 +181,13 @@ def main():
         fail("Graph has 0 edges after filtering. Increase --top or remove --small/--edge-limit.")
     if len(nodes) < 50:
         fail("Graph too small (<50 nodes). Increase --top or remove --small/--edge-limit.")
+    if args.save_edges:
+        edges_out = "pd_trrust_filtered_edges.csv"
+        # Save as TF,target with consistent names
+        edge_df = pd.DataFrame(list(G.edges()), columns=["TF", "target"])
+        edge_df.to_csv(edges_out, index=False)
+        print(f"Saved filtered edge list: {edges_out}")
+
 
     # Build adjacency for spectral methods
     A = adjacency_csr(G, nodes)
