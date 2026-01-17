@@ -1,0 +1,16 @@
+pair,method,ari,n_overlap
+pd-ad,baseline,0.5588661402650642,57
+pd-ad,prime_nonprime,0.29968846485494144,57
+pd-ad,prime_primecopy,0.3044980672367342,57
+pd-ad,directedlap,0.3381428228132009,57
+pd-ad,infomap,0.09036994523758281,57
+pd-als,baseline,0.12030075187969924,12
+pd-als,prime_nonprime,0.717948717948718,12
+pd-als,prime_primecopy,0.717948717948718,12
+pd-als,directedlap,0.14285714285714285,12
+pd-als,infomap,0.14933333333333335,12
+ad-als,baseline,0.41529235382308843,13
+ad-als,prime_nonprime,0.37949322333529756,13
+ad-als,prime_primecopy,0.37949322333529756,13
+ad-als,directedlap,0.3983903420523139,13
+ad-als,infomap,0.1514907332796132,13

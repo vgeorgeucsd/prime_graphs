@@ -28,7 +28,7 @@ from grn_utils import (
 
 # Defaults / endpoints
 OPEN_TARGETS_GQL = "https://api.platform.opentargets.org/api/v4/graphql"
-PD_MONDO_ID = "MONDO_0005180"
+# PD_MONDO_ID = "MONDO_0005180"
 
 # This is now just a fallback; grn_utils.load_trrust has its own mirror list too.
 TRRUST_TSV_URL = "https://raw.githubusercontent.com/TheFloatingString/Adage/master/trrust_rawdata.human.tsv"
@@ -133,6 +133,9 @@ def main():
     ap.add_argument("--alpha", type=float, default=0.85, help="Teleport alpha for directed Laplacian")
     ap.add_argument("--seed", type=int, default=7, help="Random seed")
     ap.add_argument("--save-edges", action="store_true", help="Save filtered TF->target edge list used in the run")
+    ap.add_argument("--disease-id", default="MONDO_0005180", help="Open Targets disease ID (e.g., MONDO_0005180 for PD)")
+    ap.add_argument("--out-prefix", default="pd",help="Prefix for output files (e.g., pd, ad, als)")
+
 
     args = ap.parse_args()
 
@@ -157,7 +160,7 @@ def main():
     print("1) Fetch disease genes (Open Targets) with caching...")
     pd_df = fetch_disease_genes_open_targets(
         endpoint=OPEN_TARGETS_GQL,
-        disease_id=PD_MONDO_ID,
+        disease_id=args.disease_id,
         top_n=top_n,
         cache_dir=cache_dir,
         force=args.force_refresh,
@@ -182,7 +185,7 @@ def main():
     if len(nodes) < 50:
         fail("Graph too small (<50 nodes). Increase --top or remove --small/--edge-limit.")
     if args.save_edges:
-        edges_out = "pd_trrust_filtered_edges.csv"
+        edges_out = f"{args.out_prefix}_trrust_filtered_edges.csv"
         # Save as TF,target with consistent names
         edge_df = pd.DataFrame(list(G.edges()), columns=["TF", "target"])
         edge_df.to_csv(edges_out, index=False)
@@ -266,8 +269,11 @@ def main():
         "infomap_cluster": labels_infomap,
     }).merge(pd_df[["gene", "ot_score", "targetId"]], on="gene", how="left")
 
-    out.to_csv("pd_prime_vs_baselines.csv", index=False)
-    print("\nSaved: pd_prime_vs_baselines.csv")
+    labels_out = f"{args.out_prefix}_prime_vs_baselines.csv"
+    out.to_csv(labels_out, index=False)
+    print(f"Saved: {labels_out}")
+    # out.to_csv("pd_prime_vs_baselines.csv", index=False)
+    # print("\nSaved: pd_prime_vs_baselines.csv")
 
 
 if __name__ == "__main__":
