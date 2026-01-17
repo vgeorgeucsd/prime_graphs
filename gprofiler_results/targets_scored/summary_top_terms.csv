@@ -1,0 +1,41 @@
+background,status,method,cluster,n_genes,source,term_id,term_name,p_value,intersection_size
+targets_scored,OK,baseline,14,60,REAC,REAC:R-HSA-6809371,Formation of the cornified envelope,0.8962855879985527,1
+targets_scored,OK,baseline,14,60,REAC,REAC:R-HSA-5610785,GLI3 is processed to GLI3R by the proteasome,0.8962855879985527,2
+targets_scored,OK,baseline,14,60,REAC,REAC:R-HSA-69478,G2/M DNA replication checkpoint,0.8962855879985527,1
+targets_scored,OK,baseline,14,60,REAC,REAC:R-HSA-69473,G2/M DNA damage checkpoint,0.8962855879985527,1
+targets_scored,OK,baseline,14,60,REAC,REAC:R-HSA-9620244,Long-term potentiation,0.8962855879985527,2
+targets_scored,OK,baseline,14,60,REAC,REAC:R-HSA-68911,G2 Phase,0.8962855879985527,1
+targets_scored,OK,baseline,14,60,REAC,REAC:R-HSA-69205,G1/S-Specific Transcription,0.8962855879985527,1
+targets_scored,OK,baseline,14,60,REAC,REAC:R-HSA-69206,G1/S Transition,0.8962855879985527,6
+targets_scored,OK,baseline,14,60,REAC,REAC:R-HSA-69615,G1/S DNA Damage Checkpoints,0.8962855879985527,3
+targets_scored,OK,baseline,14,60,REAC,REAC:R-HSA-69236,G1 Phase,0.8962855879985527,7
+targets_scored,OK,directedlap,8,35,GO:MF,GO:0030290,sphingolipid activator protein activity,0.8584811212814645,1
+targets_scored,OK,directedlap,8,35,GO:MF,GO:0043565,sequence-specific DNA binding,0.8584811212814645,1
+targets_scored,OK,directedlap,8,35,GO:MF,GO:0016491,oxidoreductase activity,0.8584811212814645,4
+targets_scored,OK,directedlap,8,35,GO:MF,GO:0016504,peptidase activator activity,0.8584811212814645,1
+targets_scored,OK,directedlap,8,35,GO:MF,GO:0016505,peptidase activator activity involved in apoptotic process,0.8584811212814645,1
+targets_scored,OK,directedlap,8,35,GO:MF,GO:0043548,phosphatidylinositol 3-kinase binding,0.8584811212814645,1
+targets_scored,OK,directedlap,8,35,GO:MF,GO:0043531,ADP binding,0.8584811212814645,1
+targets_scored,OK,directedlap,8,35,GO:MF,GO:0043515,kinetochore binding,0.8584811212814645,1
+targets_scored,OK,directedlap,8,35,GO:MF,GO:0016597,amino acid binding,0.8584811212814645,2
+targets_scored,OK,directedlap,8,35,GO:MF,GO:0016614,"oxidoreductase activity, acting on CH-OH group of donors",0.8584811212814645,1
+targets_scored,OK,infomap,1,44,GO:MF,GO:0019899,enzyme binding,0.20453793814514348,20
+targets_scored,OK,infomap,1,44,REAC,REAC:R-HSA-69278,"Cell Cycle, Mitotic",0.31508251175899954,14
+targets_scored,OK,infomap,1,44,REAC,REAC:R-HSA-1640170,Cell Cycle,0.31508251175899954,14
+targets_scored,OK,infomap,1,44,REAC,REAC:R-HSA-73857,RNA Polymerase II Transcription,0.7174820071688598,16
+targets_scored,OK,infomap,1,44,REAC,REAC:R-HSA-69620,Cell Cycle Checkpoints,0.7174820071688598,8
+targets_scored,OK,infomap,1,44,REAC,REAC:R-HSA-3700989,Transcriptional Regulation by TP53,0.7174820071688598,8
+targets_scored,OK,infomap,1,44,REAC,REAC:R-HSA-212436,Generic Transcription Pathway,0.7174820071688598,16
+targets_scored,OK,infomap,1,44,REAC,REAC:R-HSA-5687128,MAPK6/MAPK4 signaling,0.7448255470136014,2
+targets_scored,OK,infomap,1,44,REAC,REAC:R-HSA-9707616,Heme signaling,0.7448255470136014,1
+targets_scored,OK,infomap,1,44,REAC,REAC:R-HSA-9683610,Maturation of nucleoprotein,0.7448255470136014,1
+targets_scored,OK,prime_nonprime,0,61,GO:MF,GO:0010181,FMN binding,0.9567706570690377,1
+targets_scored,OK,prime_nonprime,0,61,GO:MF,GO:0016301,kinase activity,0.9567706570690377,21
+targets_scored,OK,prime_nonprime,0,61,GO:MF,GO:0008509,monoatomic anion transmembrane transporter activity,0.9567706570690377,1
+targets_scored,OK,prime_nonprime,0,61,GO:MF,GO:0008270,zinc ion binding,0.9567706570690377,3
+targets_scored,OK,prime_nonprime,0,61,GO:MF,GO:0008504,monoamine transmembrane transporter activity,0.9567706570690377,1
+targets_scored,OK,prime_nonprime,0,61,GO:MF,GO:0008289,lipid binding,0.9567706570690377,4
+targets_scored,OK,prime_nonprime,0,61,GO:MF,GO:0008378,galactosyltransferase activity,0.9567706570690377,1
+targets_scored,OK,prime_nonprime,0,61,GO:MF,GO:0008324,monoatomic cation transmembrane transporter activity,0.9567706570690377,7
+targets_scored,OK,prime_nonprime,0,61,GO:MF,GO:0008353,RNA polymerase II CTD heptapeptide repeat kinase activity,0.9567706570690377,1
+targets_scored,OK,prime_nonprime,0,61,GO:MF,GO:0016717,"oxidoreductase activity, acting on paired donors, with oxidation of a pair of donors resulting in the reduction of molecular oxygen to two molecules of water",0.9567706570690377,1
