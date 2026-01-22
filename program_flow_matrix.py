@@ -1,218 +1,233 @@
 #!/usr/bin/env python3
 """
-Experiment 1: Program-to-program flow matrices.
+Experiment 1: Program flow matrices TF_program -> Target_program.
 
-Inputs:
-  - pd_prime_vs_baselines.csv          (node labels, cluster assignments, is_tf)
-  - pd_trrust_filtered_edges.csv       (TF,target edges used in the run)
+Adds hub-normalized version:
+- Each TF->target edge contributes weight = 1/outdegree(TF) in addition to raw count.
+This reduces “single TF hub dominates everything” artifacts.
 
-Outputs (written to ./program_flow_results/):
-  - flow_<method>.csv                  (raw counts matrix)
-  - flow_<method>_rownorm.csv          (row-normalized: TF-program -> distribution over target-programs)
-  - flow_<method>_top_edges.csv        (top TF-program -> target-program pairs by count)
-  - summary.csv                        (quick scalar summaries per method)
+Outputs per method:
+  flow_<method>.csv
+  flow_<method>_rownorm.csv
+  flow_<method>_top_edges.csv
+  flow_<method>_hubnorm.csv
+  flow_<method>_hubnorm_rownorm.csv
+  flow_<method>_hubnorm_top_edges.csv
+
+And summary.csv with both raw and hub-normalized metrics.
 """
-
 from __future__ import annotations
 
 import argparse
 from pathlib import Path
-from typing import Dict, Tuple, List
-
 import numpy as np
 import pandas as pd
 
 
-METHODS = {
-    # method_name: (tf_cluster_col, target_cluster_col)
-    "prime_role_split": ("prime_cluster_nonprime", "prime_cluster_primecopy"),
-    "baseline": ("baseline_cluster", "baseline_cluster"),
-    "directedlap": ("directedlap_cluster", "directedlap_cluster"),
-    "infomap": ("infomap_cluster", "infomap_cluster"),
-}
-
-
-def ensure_dir(p: Path) -> None:
-    p.mkdir(parents=True, exist_ok=True)
+METHODS = [
+    ("prime_role_split", "prime_cluster_nonprime", "prime_cluster_primecopy"),
+    ("baseline", "baseline_cluster", "baseline_cluster"),
+    ("directedlap", "directedlap_cluster", "directedlap_cluster"),
+    ("infomap", "infomap_cluster", "infomap_cluster"),
+]
 
 
 def load_labels(labels_csv: str) -> pd.DataFrame:
     df = pd.read_csv(labels_csv)
-    required = {"gene", "is_tf"}
-    missing = required - set(df.columns)
-    if missing:
-        raise ValueError(f"labels file missing columns: {sorted(missing)}")
+    for c in ["gene", "is_tf"]:
+        if c not in df.columns:
+            raise RuntimeError(f"{labels_csv}: missing column '{c}'")
     return df
 
 
 def load_edges(edges_csv: str) -> pd.DataFrame:
-    e = pd.read_csv(edges_csv)
-    required = {"TF", "target"}
-    missing = required - set(e.columns)
-    if missing:
-        raise ValueError(f"edges file missing columns: {sorted(missing)}")
-    e["TF"] = e["TF"].astype(str).str.upper()
-    e["target"] = e["target"].astype(str).str.upper()
-    return e.dropna().drop_duplicates()
-
-
-def build_cluster_maps(df: pd.DataFrame, col: str) -> Dict[str, int]:
     """
-    gene -> cluster_id mapping (int).
+    Expected columns: TF, target
+    (If your edge list uses different headers, update here.)
     """
-    if col not in df.columns:
-        raise ValueError(f"labels missing cluster column: {col}")
-    tmp = df[["gene", col]].copy()
-    tmp[col] = pd.to_numeric(tmp[col], errors="coerce")
-    tmp = tmp.dropna(subset=[col])
-    tmp[col] = tmp[col].astype(int)
-    return dict(zip(tmp["gene"].astype(str).str.upper(), tmp[col]))
+    df = pd.read_csv(edges_csv)
+    if "TF" not in df.columns or "target" not in df.columns:
+        raise RuntimeError(f"{edges_csv}: expected columns TF,target; got {list(df.columns)}")
+    df = df[["TF", "target"]].copy()
+    return df
 
 
-def flow_matrix(
+def row_normalize(M: pd.DataFrame) -> pd.DataFrame:
+    denom = M.sum(axis=1).replace(0, np.nan)
+    return M.div(denom, axis=0).fillna(0.0)
+
+
+def row_entropy(P: pd.DataFrame, eps: float = 1e-12) -> pd.Series:
+    A = P.values
+    A = np.clip(A, eps, 1.0)
+    H = -(A * np.log(A)).sum(axis=1)
+    # If a row was all zeros pre-normalization, row_normalize makes it all zeros; entropy should be 0
+    zero_rows = (P.sum(axis=1) == 0).values
+    H[zero_rows] = 0.0
+    return pd.Series(H, index=P.index)
+
+
+def top1_mass(P: pd.DataFrame) -> pd.Series:
+    return P.max(axis=1)
+
+
+def top_edges(M: pd.DataFrame, topn: int = 50) -> pd.DataFrame:
+    stacked = M.stack().reset_index()
+    stacked.columns = ["TF_program", "Target_program", "edge_count"]
+    stacked = stacked.sort_values("edge_count", ascending=False)
+    stacked = stacked[stacked["edge_count"] > 0]
+    return stacked.head(topn)
+
+
+def build_flow_matrix(
+    labels: pd.DataFrame,
     edges: pd.DataFrame,
-    tf_map: Dict[str, int],
-    tgt_map: Dict[str, int],
-) -> Tuple[pd.DataFrame, pd.DataFrame]:
+    tf_col: str,
+    tgt_col: str,
+    hubnorm: bool = False,
+) -> pd.DataFrame:
     """
-    Returns:
-      counts_df: TF_cluster x target_cluster counts
-      rownorm_df: row-normalized (each TF cluster sums to 1 if it has any edges)
+    Build TF_program -> Target_program flow matrix.
+    hubnorm: weight each edge by 1/outdegree(TF) instead of 1.
     """
-    pairs = []
-    for tf, tgt in zip(edges["TF"], edges["target"]):
-        if tf in tf_map and tgt in tgt_map:
-            pairs.append((tf_map[tf], tgt_map[tgt]))
+    # Map gene -> program id
+    g2tfprog = labels.set_index("gene")[tf_col].to_dict()
+    g2tgtprog = labels.set_index("gene")[tgt_col].to_dict()
 
-    if not pairs:
-        raise ValueError("No edges mapped to clusters (check label coverage).")
+    # TF outdegree for hub normalization
+    outdeg = edges["TF"].value_counts().to_dict()
 
-    pairs = np.array(pairs, dtype=int)
-    tf_ids = pairs[:, 0]
-    tgt_ids = pairs[:, 1]
+    # Determine all program labels seen among edges (only nodes that appear in edges)
+    tf_progs = sorted({g2tfprog.get(tf) for tf in edges["TF"] if tf in g2tfprog})
+    tgt_progs = sorted({g2tgtprog.get(t) for t in edges["target"] if t in g2tgtprog})
 
-    tf_clusters = np.unique(tf_ids)
-    tgt_clusters = np.unique(tgt_ids)
+    tf_progs = [p for p in tf_progs if p is not None]
+    tgt_progs = [p for p in tgt_progs if p is not None]
 
-    # Build dense matrix on observed cluster IDs
-    tf_index = {c: i for i, c in enumerate(sorted(tf_clusters))}
-    tgt_index = {c: j for j, c in enumerate(sorted(tgt_clusters))}
+    # Canonical program names
+    tf_names = [f"TFc{int(p)}" for p in tf_progs]
+    tgt_names = [f"Tc{int(p)}" for p in tgt_progs]
 
-    M = np.zeros((len(tf_index), len(tgt_index)), dtype=int)
-    for a, b in pairs:
-        M[tf_index[a], tgt_index[b]] += 1
+    tf_idx = {p: i for i, p in enumerate(tf_progs)}
+    tgt_idx = {p: i for i, p in enumerate(tgt_progs)}
 
-    counts_df = pd.DataFrame(
-        M,
-        index=[f"TFc{c}" for c in sorted(tf_clusters)],
-        columns=[f"Tc{c}" for c in sorted(tgt_clusters)],
-    )
+    M = np.zeros((len(tf_progs), len(tgt_progs)), dtype=float)
 
-    # Row-normalized
-    row_sums = counts_df.sum(axis=1).replace(0, np.nan)
-    rownorm_df = counts_df.div(row_sums, axis=0).fillna(0.0)
+    for _, r in edges.iterrows():
+        tf = r["TF"]
+        tgt = r["target"]
+        if tf not in g2tfprog or tgt not in g2tgtprog:
+            continue
+        p_tf = g2tfprog.get(tf)
+        p_tgt = g2tgtprog.get(tgt)
+        if p_tf is None or p_tgt is None:
+            continue
+        if p_tf not in tf_idx or p_tgt not in tgt_idx:
+            continue
 
-    return counts_df, rownorm_df
+        w = 1.0
+        if hubnorm:
+            d = outdeg.get(tf, 0)
+            if d > 0:
+                w = 1.0 / float(d)
+            else:
+                w = 0.0
+        M[tf_idx[p_tf], tgt_idx[p_tgt]] += w
+
+    dfM = pd.DataFrame(M, index=tf_names, columns=tgt_names)
+    return dfM
 
 
-def top_pairs(counts_df: pd.DataFrame, top_n: int = 25) -> pd.DataFrame:
-    rows = []
-    for i in counts_df.index:
-        for j in counts_df.columns:
-            v = int(counts_df.loc[i, j])
-            if v > 0:
-                rows.append((i, j, v))
-    out = pd.DataFrame(rows, columns=["TF_program", "Target_program", "edge_count"])
-    return out.sort_values("edge_count", ascending=False).head(top_n).reset_index(drop=True)
+def summarize_flow(method: str, M: pd.DataFrame) -> dict:
+    P = row_normalize(M)
+    t1 = top1_mass(P)
+    H = row_entropy(P)
 
+    # Most dominant pair (raw counts)
+    te = top_edges(M, topn=1)
+    if len(te) == 0:
+        top_pair = ""
+        top_pair_edges = 0.0
+    else:
+        top_pair = f"{te.iloc[0]['TF_program']}->{te.iloc[0]['Target_program']}"
+        top_pair_edges = float(te.iloc[0]["edge_count"])
 
-def concentration_metrics(rownorm_df: pd.DataFrame) -> Tuple[float, float]:
-    """
-    Returns:
-      mean_top1: average max outgoing fraction per TF program
-      mean_entropy: average Shannon entropy of outgoing distribution per TF program
-    """
-    P = rownorm_df.values.astype(float)
-    if P.size == 0:
-        return float("nan"), float("nan")
-
-    # mean top-1 mass
-    mean_top1 = float(np.mean(np.max(P, axis=1)))
-
-    # entropy per row (natural log), ignoring zeros
-    eps = 1e-12
-    P_clip = np.clip(P, eps, 1.0)
-    ent = -np.sum(P_clip * np.log(P_clip), axis=1)
-    mean_ent = float(np.mean(ent))
-
-    return mean_top1, mean_ent
+    return {
+        "method": method,
+        "n_tf_programs": int(M.shape[0]),
+        "n_target_programs": int(M.shape[1]),
+        "total_edges_mapped": float(M.values.sum()),
+        "mean_top1_mass": float(t1.mean()) if len(t1) else 0.0,
+        "mean_row_entropy": float(H.mean()) if len(H) else 0.0,
+        "top_pair": top_pair,
+        "top_pair_edges": top_pair_edges,
+    }
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--labels", default="pd_prime_vs_baselines.csv", help="Labels CSV from run_compare.py")
-    ap.add_argument("--edges", default="pd_trrust_filtered_edges.csv", help="Edge list saved by run_compare.py --save-edges")
-    ap.add_argument("--outdir", default="program_flow_results", help="Output directory")
-    ap.add_argument("--top-n", type=int, default=25, help="Top program pairs to list")
+    ap.add_argument("--labels", default="pd_prime_vs_baselines.csv")
+    ap.add_argument("--edges", default="pd_trrust_filtered_edges.csv")
+    ap.add_argument("--outdir", default="program_flow_results")
+    ap.add_argument("--top-edges", type=int, default=50)
     args = ap.parse_args()
 
     outdir = Path(args.outdir)
-    ensure_dir(outdir)
+    outdir.mkdir(parents=True, exist_ok=True)
 
     labels = load_labels(args.labels)
     edges = load_edges(args.edges)
 
-    # sanity: ensure TF/target classification exists
-    labels["gene"] = labels["gene"].astype(str).str.upper()
-    labels["is_tf"] = pd.to_numeric(labels["is_tf"], errors="coerce").fillna(0).astype(int)
-
-    # Make TF-only and target-only subsets for mapping (prevents accidental mapping of wrong side)
-    labels_tf = labels[labels["is_tf"] == 1].copy()
-    labels_tgt = labels[labels["is_tf"] == 0].copy()
-
     summaries = []
 
-    for method, (tf_col, tgt_col) in METHODS.items():
+    for method, tf_col, tgt_col in METHODS:
+        if tf_col not in labels.columns or tgt_col not in labels.columns:
+            raise RuntimeError(f"{args.labels}: missing {tf_col} or {tgt_col} required for method {method}")
+
+        # Raw flow
+        M = build_flow_matrix(labels, edges, tf_col=tf_col, tgt_col=tgt_col, hubnorm=False)
+        P = row_normalize(M)
+        te = top_edges(M, topn=args.top_edges)
+
+        # Hub-normalized flow
+        Mh = build_flow_matrix(labels, edges, tf_col=tf_col, tgt_col=tgt_col, hubnorm=True)
+        Ph = row_normalize(Mh)
+        teh = top_edges(Mh, topn=args.top_edges)
+
+        # Save
+        M.to_csv(outdir / f"flow_{method}.csv")
+        P.to_csv(outdir / f"flow_{method}_rownorm.csv")
+        te.to_csv(outdir / f"flow_{method}_top_edges.csv", index=False)
+
+        Mh.to_csv(outdir / f"flow_{method}_hubnorm.csv")
+        Ph.to_csv(outdir / f"flow_{method}_hubnorm_rownorm.csv")
+        teh.to_csv(outdir / f"flow_{method}_hubnorm_top_edges.csv", index=False)
+
+        # Summaries
+        s_raw = summarize_flow(method, M)
+        s_hub = summarize_flow(method, Mh)
+
+        # Attach hubnorm metrics with distinct keys
+        s_raw.update({
+            "hubnorm_mean_top1_mass": s_hub["mean_top1_mass"],
+            "hubnorm_mean_row_entropy": s_hub["mean_row_entropy"],
+            "hubnorm_top_pair": s_hub["top_pair"],
+            "hubnorm_top_pair_edges": s_hub["top_pair_edges"],
+        })
+        summaries.append(s_raw)
+
         print(f"\n[{method}] building flow matrix using TF={tf_col} -> Target={tgt_col}")
+        print(f"  saved: {outdir}/flow_{method}.csv")
+        print(f"  saved: {outdir}/flow_{method}_rownorm.csv")
+        print(f"  saved: {outdir}/flow_{method}_top_edges.csv")
+        print(f"  saved: {outdir}/flow_{method}_hubnorm.csv")
+        print(f"  saved: {outdir}/flow_{method}_hubnorm_rownorm.csv")
+        print(f"  saved: {outdir}/flow_{method}_hubnorm_top_edges.csv")
 
-        tf_map = build_cluster_maps(labels_tf, tf_col)
-        tgt_map = build_cluster_maps(labels_tgt, tgt_col)
-
-        counts_df, rownorm_df = flow_matrix(edges, tf_map=tf_map, tgt_map=tgt_map)
-
-        counts_path = outdir / f"flow_{method}.csv"
-        rownorm_path = outdir / f"flow_{method}_rownorm.csv"
-        counts_df.to_csv(counts_path)
-        rownorm_df.to_csv(rownorm_path)
-
-        top_df = top_pairs(counts_df, top_n=args.top_n)
-        top_path = outdir / f"flow_{method}_top_edges.csv"
-        top_df.to_csv(top_path, index=False)
-
-        mean_top1, mean_ent = concentration_metrics(rownorm_df)
-
-        summaries.append(
-            {
-                "method": method,
-                "n_tf_programs": counts_df.shape[0],
-                "n_target_programs": counts_df.shape[1],
-                "total_edges_mapped": int(counts_df.values.sum()),
-                "mean_top1_mass": mean_top1,
-                "mean_row_entropy": mean_ent,
-                "top_pair": (top_df.iloc[0]["TF_program"] + "->" + top_df.iloc[0]["Target_program"]) if len(top_df) else None,
-                "top_pair_edges": int(top_df.iloc[0]["edge_count"]) if len(top_df) else 0,
-            }
-        )
-
-        print(f"  saved: {counts_path}")
-        print(f"  saved: {rownorm_path}")
-        print(f"  saved: {top_path}")
-
-    summary_df = pd.DataFrame(summaries).sort_values("mean_top1_mass", ascending=False)
-    summary_out = outdir / "summary.csv"
-    summary_df.to_csv(summary_out, index=False)
-    print(f"\nSaved summary: {summary_out}")
-    print("Interpretation tip: higher mean_top1_mass = TF programs map to fewer target programs (more modular/control-like).")
+    summary_df = pd.DataFrame(summaries)
+    summary_df.to_csv(outdir / "summary.csv", index=False)
+    print(f"\nSaved summary: {outdir}/summary.csv")
+    print("Interpretation tip: compare mean_top1_mass vs hubnorm_mean_top1_mass to detect hub-dominated artifacts.")
 
 
 if __name__ == "__main__":

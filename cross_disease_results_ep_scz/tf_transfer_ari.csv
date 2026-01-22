@@ -1,0 +1,6 @@
+pair,method,ari,n_overlap
+epilepsy-scz,baseline,0.17289898974566917,60
+epilepsy-scz,prime_nonprime,0.07544345370708774,60
+epilepsy-scz,prime_primecopy,0.0527392715872429,60
+epilepsy-scz,directedlap,0.11820695899765997,60
+epilepsy-scz,infomap,0.07385054636405314,60

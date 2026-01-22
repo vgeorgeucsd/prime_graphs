@@ -1,0 +1,119 @@
+Cross-disease transferability (ARI on intersections)
+
+TF programs:
+        baseline: mean_ari=0.150 (min=0.039, max=0.318, n_pairs=10) | mean_overlap=196.2
+  prime_nonprime: mean_ari=0.293 (min=0.055, max=0.668, n_pairs=10) | mean_overlap=196.2
+  prime_primecopy: mean_ari=0.290 (min=0.060, max=0.668, n_pairs=10) | mean_overlap=196.2
+     directedlap: mean_ari=0.089 (min=-0.079, max=0.322, n_pairs=10) | mean_overlap=196.2
+         infomap: mean_ari=0.069 (min=0.008, max=0.291, n_pairs=10) | mean_overlap=196.2
+
+Target programs:
+        baseline: mean_ari=0.381 (min=0.120, max=0.619, n_pairs=9) | mean_overlap=27.9
+  prime_nonprime: mean_ari=0.545 (min=0.266, max=0.852, n_pairs=9) | mean_overlap=27.9
+  prime_primecopy: mean_ari=0.561 (min=0.270, max=0.852, n_pairs=9) | mean_overlap=27.9
+     directedlap: mean_ari=0.238 (min=-0.007, max=0.540, n_pairs=9) | mean_overlap=27.9
+         infomap: mean_ari=0.178 (min=0.011, max=0.549, n_pairs=9) | mean_overlap=27.9
+
+Per-pair details (TF):
+   ad-als  baseline        ari=0.08585219775688603  overlap=153
+   ad-als  directedlap     ari=0.11812032691442684  overlap=153
+   ad-als  infomap         ari=0.05120873111713641  overlap=153
+   ad-als  prime_nonprime  ari=0.1648376846117641  overlap=153
+   ad-als  prime_primecopy  ari=0.13839823635253498  overlap=153
+    ad-hd  baseline        ari=0.1369748620008202  overlap=235
+    ad-hd  directedlap     ari=0.04424457104004463  overlap=235
+    ad-hd  infomap         ari=0.00816761156233883  overlap=235
+    ad-hd  prime_nonprime  ari=0.055444955346429736  overlap=235
+    ad-hd  prime_primecopy  ari=0.060478296794685145  overlap=235
+    ad-ms  baseline        ari=0.07917825548088037  overlap=252
+    ad-ms  directedlap     ari=0.17787217799900373  overlap=252
+    ad-ms  infomap         ari=0.01705428138422062  overlap=252
+    ad-ms  prime_nonprime  ari=0.09139536450633026  overlap=252
+    ad-ms  prime_primecopy  ari=0.0874980890512828  overlap=252
+   als-hd  baseline        ari=0.11378729055986923  overlap=157
+   als-hd  directedlap     ari=0.04773799732943903  overlap=157
+   als-hd  infomap         ari=0.09188634092624204  overlap=157
+   als-hd  prime_nonprime  ari=0.36960625993545576  overlap=157
+   als-hd  prime_primecopy  ari=0.36960625993545576  overlap=157
+   als-ms  baseline        ari=0.1622620024298504  overlap=133
+   als-ms  directedlap     ari=-0.07939457803996351  overlap=133
+   als-ms  infomap         ari=0.06940267177590122  overlap=133
+   als-ms  prime_nonprime  ari=0.4030599325118811  overlap=133
+   als-ms  prime_primecopy  ari=0.4030599325118811  overlap=133
+    hd-ms  baseline        ari=0.039402676695191145  overlap=214
+    hd-ms  directedlap     ari=0.004240288265401881  overlap=214
+    hd-ms  infomap         ari=0.04403424907037495  overlap=214
+    hd-ms  prime_nonprime  ari=0.3536871823066357  overlap=214
+    hd-ms  prime_primecopy  ari=0.3536871823066357  overlap=214
+    pd-ad  baseline        ari=0.20742072838122438  overlap=249
+    pd-ad  directedlap     ari=0.3219827165862095  overlap=249
+    pd-ad  infomap         ari=0.04908047355923085  overlap=249
+    pd-ad  prime_nonprime  ari=0.1619882913615851  overlap=249
+    pd-ad  prime_primecopy  ari=0.15523463187860204  overlap=249
+   pd-als  baseline        ari=0.06876067720356246  overlap=127
+   pd-als  directedlap     ari=0.025004688969644653  overlap=127
+   pd-als  infomap         ari=0.04608883467155232  overlap=127
+   pd-als  prime_nonprime  ari=0.4780118183969489  overlap=127
+   pd-als  prime_primecopy  ari=0.4780118183969489  overlap=127
+    pd-hd  baseline        ari=0.3184568891699653  overlap=208
+    pd-hd  directedlap     ari=-0.04123697017225965  overlap=208
+    pd-hd  infomap         ari=0.017796919900083752  overlap=208
+    pd-hd  prime_nonprime  ari=0.18418421469516996  overlap=208
+    pd-hd  prime_primecopy  ari=0.18418421469516996  overlap=208
+    pd-ms  baseline        ari=0.2854101354509625  overlap=234
+    pd-ms  directedlap     ari=0.27475924572621996  overlap=234
+    pd-ms  infomap         ari=0.29073103334438927  overlap=234
+    pd-ms  prime_nonprime  ari=0.6683730161186558  overlap=234
+    pd-ms  prime_primecopy  ari=0.6683730161186558  overlap=234
+
+Per-pair details (Target):
+   ad-als  baseline        ari=0.41529235382308843  overlap=13
+   ad-als  directedlap     ari=0.3983903420523139  overlap=13
+   ad-als  infomap         ari=0.1514907332796132  overlap=13
+   ad-als  prime_nonprime  ari=0.37949322333529756  overlap=13
+   ad-als  prime_primecopy  ari=0.37949322333529756  overlap=13
+    ad-hd  baseline        ari=0.2803738317757009  overlap=14
+    ad-hd  directedlap     ari=0.5404040404040404  overlap=14
+    ad-hd  infomap         ari=0.08977799463283728  overlap=14
+    ad-hd  prime_nonprime  ari=0.41211851191802185  overlap=14
+    ad-hd  prime_primecopy  ari=0.5407354001441961  overlap=14
+    ad-ms  baseline        ari=0.2596442614627081  overlap=53
+    ad-ms  directedlap     ari=-0.006509758447726949  overlap=53
+    ad-ms  infomap         ari=0.057245917889693534  overlap=53
+    ad-ms  prime_nonprime  ari=0.2656632744596834  overlap=53
+    ad-ms  prime_primecopy  ari=0.27011022545387214  overlap=53
+   als-hd  baseline        ari=0.20523779212512502  overlap=20
+   als-hd  directedlap     ari=0.10960414599184033  overlap=20
+   als-hd  infomap         ari=0.21879331054236348  overlap=20
+   als-hd  prime_nonprime  ari=0.81  overlap=20
+   als-hd  prime_primecopy  ari=0.81  overlap=20
+   als-ms  baseline        ari=0.48659585230146685  overlap=15
+   als-ms  directedlap     ari=0.1546460919154646  overlap=15
+   als-ms  infomap         ari=0.01058026120019838  overlap=15
+   als-ms  prime_nonprime  ari=0.5515320334261838  overlap=15
+   als-ms  prime_primecopy  ari=0.5515320334261838  overlap=15
+    hd-ms  baseline        ari=nan  overlap=8
+    hd-ms  directedlap     ari=nan  overlap=8
+    hd-ms  infomap         ari=nan  overlap=8
+    hd-ms  prime_nonprime  ari=nan  overlap=8
+    hd-ms  prime_primecopy  ari=nan  overlap=8
+    pd-ad  baseline        ari=0.5588661402650642  overlap=57
+    pd-ad  directedlap     ari=0.3381428228132009  overlap=57
+    pd-ad  infomap         ari=0.09036994523758281  overlap=57
+    pd-ad  prime_nonprime  ari=0.29968846485494144  overlap=57
+    pd-ad  prime_primecopy  ari=0.3044980672367342  overlap=57
+   pd-als  baseline        ari=0.12030075187969924  overlap=12
+   pd-als  directedlap     ari=0.14285714285714285  overlap=12
+   pd-als  infomap         ari=0.14933333333333335  overlap=12
+   pd-als  prime_nonprime  ari=0.717948717948718  overlap=12
+   pd-als  prime_primecopy  ari=0.717948717948718  overlap=12
+    pd-hd  baseline        ari=0.6190476190476191  overlap=16
+    pd-hd  directedlap     ari=0.03581267217630854  overlap=16
+    pd-hd  infomap         ari=0.28263035536366654  overlap=16
+    pd-hd  prime_nonprime  ari=0.6190476190476191  overlap=16
+    pd-hd  prime_primecopy  ari=0.6190476190476191  overlap=16
+    pd-ms  baseline        ari=0.48765363341168044  overlap=51
+    pd-ms  directedlap     ari=0.4251125441051223  overlap=51
+    pd-ms  infomap         ari=0.5489764068667952  overlap=51
+    pd-ms  prime_nonprime  ari=0.8519944559983329  overlap=51
+    pd-ms  prime_primecopy  ari=0.8519944559983329  overlap=51

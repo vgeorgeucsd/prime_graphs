@@ -99,6 +99,9 @@ def fetch_disease_genes_open_targets(
         data = ot_graphql(endpoint, query, {"diseaseId": disease_id, "index": index, "size": size})
         dis = data.get("disease")
         if dis is None:
+            # Fallback: if disease_id looks like MONDO_..., try resolving by name for known cases
+            if str(disease_id).lower().startswith("mondo") and "epilep" in str(disease_id).lower():
+                pass  # (optional)
             raise RuntimeError(f"No disease returned for id={disease_id}")
         block = dis["associatedTargets"]
         if not block["rows"]:
@@ -469,4 +472,47 @@ def infer_tf_nodes_from_trrust(trrust: pd.DataFrame) -> Set[str]:
     TF nodes are those that appear in the TF column of TRRUST.
     """
     return set(trrust["TF"].astype(str).str.upper().unique())
+
+def resolve_disease_id_by_name(name: str, cache_dir: str = "cache", force: bool = False) -> str:
+    """
+    Resolve an Open Targets disease ID by text search (fallback when MONDO ID lookup fails).
+    """
+    import json, os, requests
+    from pathlib import Path
+
+    cache_path = Path(cache_dir) / f"ot_disease_search_{name.replace(' ','_').lower()}.json"
+    if cache_path.exists() and not force:
+        data = json.loads(cache_path.read_text())
+    else:
+        query = """
+        query DiseaseSearch($q: String!) {
+          search(queryString: $q, entityNames: ["disease"], page: {index: 0, size: 10}) {
+            hits {
+              id
+              name
+              entity
+              score
+            }
+          }
+        }
+        """
+        r = requests.post(
+            "https://api.platform.opentargets.org/api/v4/graphql",
+            json={"query": query, "variables": {"q": name}},
+            timeout=60,
+        )
+        r.raise_for_status()
+        data = r.json()
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        cache_path.write_text(json.dumps(data))
+
+    hits = data.get("data", {}).get("search", {}).get("hits", [])
+    # keep only disease hits
+    hits = [h for h in hits if h.get("entity") == "disease"]
+    if not hits:
+        raise RuntimeError(f"No disease search hits for '{name}'")
+
+    # best hit
+    best = hits[0]
+    return best["id"]
 

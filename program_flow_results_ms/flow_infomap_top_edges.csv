@@ -1,0 +1,16 @@
+TF_program,Target_program,edge_count
+TFc1,Tc1,509.0
+TFc2,Tc1,30.0
+TFc2,Tc2,26.0
+TFc3,Tc1,13.0
+TFc3,Tc3,7.0
+TFc2,Tc4,1.0
+TFc5,Tc5,1.0
+TFc4,Tc4,1.0
+TFc3,Tc4,1.0
+TFc9,Tc9,1.0
+TFc8,Tc8,1.0
+TFc11,Tc11,1.0
+TFc10,Tc10,1.0
+TFc7,Tc7,1.0
+TFc6,Tc6,1.0

@@ -1,0 +1,29 @@
+Cross-disease transferability (ARI on intersections)
+
+TF programs:
+        baseline: mean_ari=0.173 (min=0.173, max=0.173, n_pairs=1) | mean_overlap=60.0
+  prime_nonprime: mean_ari=0.075 (min=0.075, max=0.075, n_pairs=1) | mean_overlap=60.0
+  prime_primecopy: mean_ari=0.053 (min=0.053, max=0.053, n_pairs=1) | mean_overlap=60.0
+     directedlap: mean_ari=0.118 (min=0.118, max=0.118, n_pairs=1) | mean_overlap=60.0
+         infomap: mean_ari=0.074 (min=0.074, max=0.074, n_pairs=1) | mean_overlap=60.0
+
+Target programs:
+        baseline: (insufficient overlap)
+  prime_nonprime: (insufficient overlap)
+  prime_primecopy: (insufficient overlap)
+     directedlap: (insufficient overlap)
+         infomap: (insufficient overlap)
+
+Per-pair details (TF):
+  epilepsy-scz  baseline        ari=0.17289898974566917  overlap=60
+  epilepsy-scz  directedlap     ari=0.11820695899765997  overlap=60
+  epilepsy-scz  infomap         ari=0.07385054636405314  overlap=60
+  epilepsy-scz  prime_nonprime  ari=0.07544345370708774  overlap=60
+  epilepsy-scz  prime_primecopy  ari=0.0527392715872429  overlap=60
+
+Per-pair details (Target):
+  epilepsy-scz  baseline        ari=nan  overlap=6
+  epilepsy-scz  directedlap     ari=nan  overlap=6
+  epilepsy-scz  infomap         ari=nan  overlap=6
+  epilepsy-scz  prime_nonprime  ari=nan  overlap=6
+  epilepsy-scz  prime_primecopy  ari=nan  overlap=6

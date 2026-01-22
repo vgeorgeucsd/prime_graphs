@@ -1,0 +1,16 @@
+group,method,mean_ari,n_pairs
+neurodeg_ms,baseline,0.1497505715129212,10
+neurodeg_ms,prime_nonprime,0.2930588719790856,10
+neurodeg_ms,prime_primecopy,0.2898531678041852,10
+neurodeg_ms,directedlap,0.08933304646181668,10
+neurodeg_ms,infomap,0.06854511473114698,10
+all7,baseline,0.09416200939086364,21
+all7,prime_nonprime,0.16207319581336943,21
+all7,prime_primecopy,0.15757160737745815,21
+all7,directedlap,0.05260318168585282,21
+all7,infomap,0.04156512096480382,21
+epilepsy_scz,baseline,0.1728989897456691,1
+epilepsy_scz,prime_nonprime,0.0754434537070877,1
+epilepsy_scz,prime_primecopy,0.0527392715872429,1
+epilepsy_scz,directedlap,0.1182069589976599,1
+epilepsy_scz,infomap,0.0738505463640531,1

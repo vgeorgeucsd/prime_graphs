@@ -1,0 +1,5 @@
+method,n_tf_programs,n_target_programs,edges_mapped,mean_max_frac_loss_per_tf,mean_mean_frac_loss_per_tf,overall_max_frac_loss,pairs_ge_0.1,pairs_ge_0.25,pairs_ge_0.5
+prime_role_split,27,26,543,0.7912257495590829,0.037037037037037035,1.0,39,36,32
+infomap,73,50,543,0.5079478187292459,0.0136986301369863,1.0,101,50,36
+directedlap,28,26,543,0.5073050129843899,0.03571428571428571,1.0,44,38,30
+baseline,23,21,543,0.45466779597214385,0.04347826086956521,1.0,38,34,27
