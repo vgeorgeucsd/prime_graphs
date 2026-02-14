@@ -1,0 +1,16 @@
+target,edge_count
+sklearn.utils,13
+sklearn.utils.fixes,6
+sklearn.exceptions,3
+sklearn.model_selection,2
+sklearn.utils.sparsefuncs,2
+sklearn.cluster._spectral.scipy.linalg,1
+sklearn.cluster._mean_shift.collections,1
+sklearn.linear_model._base,1
+sklearn.cluster._agglomerative.scipy.cluster,1
+sklearn.tree._tree,1
+sklearn.ensemble,1
+sklearn._variance_threshold,1
+sklearn.ensemble._hist_gradient_boosting.common,1
+sklearn.feature_selection._base,1
+sklearn.multioutput.abc,1

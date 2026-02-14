@@ -1,0 +1,16 @@
+{
+  "edges": [],
+  "error": "",
+  "nodes": [
+    {
+      "bundled": false,
+      "errors": [],
+      "relation": "SELF",
+      "versionKey": {
+        "name": "requests",
+        "system": "PYPI",
+        "version": "2.9.2"
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{"from": "PYPI:pandas@2.3.1", "to": "PYPI:numpy@2.4.1", "requirement": ">=1.22.4", "dependencyType": ""}
+{"from": "PYPI:pandas@2.3.1", "to": "PYPI:python-dateutil@2.9.0.post0", "requirement": ">=2.8.2", "dependencyType": ""}
+{"from": "PYPI:pandas@2.3.1", "to": "PYPI:pytz@2025.2.0", "requirement": ">=2020.1", "dependencyType": ""}
+{"from": "PYPI:pandas@2.3.1", "to": "PYPI:tzdata@2025.3.0", "requirement": ">=2022.7", "dependencyType": ""}
+{"from": "PYPI:python-dateutil@2.9.0.post0", "to": "PYPI:six@1.17.0", "requirement": ">=1.5", "dependencyType": ""}

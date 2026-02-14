@@ -1,0 +1,6 @@
+method,ari,n_overlap,note,dataset,condition
+baseline_cluster,0.2796019234378037,715,,mod,original
+prime_cluster_nonprime,0.27178867919639643,715,,mod,original
+prime_cluster_primecopy,0.2920120660005945,715,,mod,original
+directedlap_cluster,0.6530137374753933,715,,mod,original
+infomap_cluster,0.6104893635449579,715,,mod,original

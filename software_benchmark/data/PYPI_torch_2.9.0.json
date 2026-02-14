@@ -1,0 +1,16 @@
+{
+  "nodes": [
+    {
+      "versionKey": {
+        "system": "PYPI",
+        "name": "torch",
+        "version": "2.9.0"
+      },
+      "bundled": false,
+      "relation": "SELF",
+      "errors": []
+    }
+  ],
+  "edges": [],
+  "error": ""
+}

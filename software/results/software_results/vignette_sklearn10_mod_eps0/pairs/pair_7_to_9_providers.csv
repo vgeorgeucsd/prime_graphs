@@ -1,0 +1,16 @@
+source,edge_count
+sklearn.dummy,2
+sklearn.ensemble._forest,2
+sklearn.ensemble._iforest,2
+sklearn.linear_model,2
+sklearn.tree._classes,2
+sklearn.model_selection._search_successive_halving,2
+sklearn.manifold._locally_linear,2
+sklearn.linear_model._theil_sen,2
+sklearn.neighbors._classification,2
+sklearn.cluster._birch,1
+sklearn.linear_model._glm.glm,1
+sklearn.feature_extraction.image,1
+sklearn.manifold._mds,1
+sklearn.externals._arff,1
+sklearn.neighbors._unsupervised,1

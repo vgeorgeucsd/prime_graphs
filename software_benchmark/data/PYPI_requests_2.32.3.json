@@ -1,0 +1,77 @@
+{
+  "nodes": [
+    {
+      "versionKey": {
+        "system": "PYPI",
+        "name": "requests",
+        "version": "2.32.3"
+      },
+      "bundled": false,
+      "relation": "SELF",
+      "errors": []
+    },
+    {
+      "versionKey": {
+        "system": "PYPI",
+        "name": "certifi",
+        "version": "2026.1.4"
+      },
+      "bundled": false,
+      "relation": "DIRECT",
+      "errors": []
+    },
+    {
+      "versionKey": {
+        "system": "PYPI",
+        "name": "charset-normalizer",
+        "version": "3.4.4"
+      },
+      "bundled": false,
+      "relation": "DIRECT",
+      "errors": []
+    },
+    {
+      "versionKey": {
+        "system": "PYPI",
+        "name": "idna",
+        "version": "3.11.0"
+      },
+      "bundled": false,
+      "relation": "DIRECT",
+      "errors": []
+    },
+    {
+      "versionKey": {
+        "system": "PYPI",
+        "name": "urllib3",
+        "version": "2.6.3"
+      },
+      "bundled": false,
+      "relation": "DIRECT",
+      "errors": []
+    }
+  ],
+  "edges": [
+    {
+      "fromNode": 0,
+      "toNode": 1,
+      "requirement": ">=2017.4.17"
+    },
+    {
+      "fromNode": 0,
+      "toNode": 2,
+      "requirement": "<4,>=2"
+    },
+    {
+      "fromNode": 0,
+      "toNode": 3,
+      "requirement": "<4,>=2.5"
+    },
+    {
+      "fromNode": 0,
+      "toNode": 4,
+      "requirement": "<3,>=1.21.1"
+    }
+  ],
+  "error": ""
+}

@@ -1,0 +1,62 @@
+{
+  "nodes": [
+    {
+      "versionKey": {
+        "system": "PYPI",
+        "name": "django",
+        "version": "5.2.10"
+      },
+      "bundled": false,
+      "relation": "SELF",
+      "errors": []
+    },
+    {
+      "versionKey": {
+        "system": "PYPI",
+        "name": "asgiref",
+        "version": "3.11.0"
+      },
+      "bundled": false,
+      "relation": "DIRECT",
+      "errors": []
+    },
+    {
+      "versionKey": {
+        "system": "PYPI",
+        "name": "sqlparse",
+        "version": "0.5.5"
+      },
+      "bundled": false,
+      "relation": "DIRECT",
+      "errors": []
+    },
+    {
+      "versionKey": {
+        "system": "PYPI",
+        "name": "typing-extensions",
+        "version": "4.15.0"
+      },
+      "bundled": false,
+      "relation": "INDIRECT",
+      "errors": []
+    }
+  ],
+  "edges": [
+    {
+      "fromNode": 0,
+      "toNode": 1,
+      "requirement": ">=3.8.1"
+    },
+    {
+      "fromNode": 0,
+      "toNode": 2,
+      "requirement": ">=0.3.1"
+    },
+    {
+      "fromNode": 1,
+      "toNode": 3,
+      "requirement": ">=4"
+    }
+  ],
+  "error": ""
+}

@@ -289,7 +289,7 @@ def combinatorial_laplacian(A: sp.csr_matrix) -> sp.csr_matrix:
     return D - A
 
 
-def spectral_embed_from_laplacian(L: sp.csr_matrix, k: int) -> np.ndarray:
+def spectral_embed_from_laplacian_old(L: sp.csr_matrix, k: int) -> np.ndarray:
     """
     Return spectral embedding matrix X (n x (k-1)):
       - compute k smallest eigenvectors
@@ -302,6 +302,70 @@ def spectral_embed_from_laplacian(L: sp.csr_matrix, k: int) -> np.ndarray:
     vecs = vecs[:, order]
     X = vecs[:, 1:k] if k > 2 else vecs[:, 1:2]
     return X
+
+def spectral_embed_from_laplacian(L: sp.csr_matrix, k: int) -> np.ndarray:
+    """
+    Return spectral embedding matrix X (n x (k-1)):
+      - compute k smallest eigenvectors
+      - drop the first trivial eigenvector
+
+    Robust version:
+      - ARPACK with larger NCV + more iters
+      - fallback to LOBPCG if ARPACK doesn't converge
+      - final fallback: reduce k until it works
+    """
+    n = L.shape[0]
+    k = max(2, min(k, n - 1))
+
+    # Ensure symmetric CSR (eigsh assumes symmetric)
+    L = L.tocsr()
+
+    # helper to sort and slice
+    def _embed(vals, vecs, k_use):
+        order = np.argsort(vals)
+        vecs = vecs[:, order]
+        X = vecs[:, 1:k_use] if k_use > 2 else vecs[:, 1:2]
+        return X
+
+    # try a few k values if needed
+    for k_use in [k, max(2, k - 2), max(2, k - 5), 10, 6, 4, 3, 2]:
+        if k_use >= n:
+            continue
+
+        try:
+            # bigger subspace helps convergence
+            ncv = min(n, max(2 * k_use + 1, 50))
+            vals, vecs = spla.eigsh(
+                L, k=k_use, which="SM",
+                ncv=ncv,
+                maxiter=200000,
+                tol=1e-6,
+            )
+            return _embed(vals, vecs, k_use)
+
+        except Exception:
+            # fallback to LOBPCG
+            try:
+                import numpy as np
+                import scipy.sparse as sp
+                from scipy.sparse.linalg import lobpcg
+
+                # LOBPCG needs an initial block of vectors
+                X0 = np.random.RandomState(0).normal(size=(n, k_use)).astype(float)
+
+                # Small diagonal shift helps PSD issues
+                shift = 1e-8
+                Ls = L + shift * sp.eye(n, format="csr")
+
+                vals, vecs = lobpcg(Ls, X0, largest=False, maxiter=2000, tol=1e-6)
+                # lobpcg can return unsorted / with NaNs if it fails partially
+                if np.isnan(vals).any() or np.isnan(vecs).any():
+                    raise RuntimeError("LOBPCG returned NaNs")
+                return _embed(vals, vecs, k_use)
+            except Exception:
+                continue
+
+    raise RuntimeError("Spectral embedding failed to converge for any tested k.")
 
 
 def kmeans_labels(X: np.ndarray, k: int, random_state: int) -> np.ndarray:
@@ -328,7 +392,7 @@ def baseline_symmetrize_clustering(A_dir: sp.csr_matrix, k: int, random_state: i
     return kmeans_labels(X, k, random_state)
 
 
-def prime_graph_adjacency(A_dir: sp.csr_matrix) -> sp.csr_matrix:
+def prime_graph_adjacency_old(A_dir: sp.csr_matrix) -> sp.csr_matrix:
     """
     Your construction:
       B = A + I
@@ -342,8 +406,38 @@ def prime_graph_adjacency(A_dir: sp.csr_matrix) -> sp.csr_matrix:
     bot = sp.hstack([B.T, Z], format="csr")
     return sp.vstack([top, bot], format="csr")
 
+def prime_graph_adjacency_new_old(A_dir: sp.csr_matrix, self_loop_weight: float = 1.0) -> sp.csr_matrix:
+    """
+    Prime (bipartite lift) adjacency:
 
-def prime_graph_clustering(A_dir: sp.csr_matrix, k: int, random_state: int) -> Tuple[np.ndarray, np.ndarray]:
+      B = A + ε I
+      A' = [[0, B],
+            [B^T, 0]]
+
+    ε = self_loop_weight controls the coupling between each node and its copy.
+      - ε=1.0 is your current behavior (strong glue).
+      - ε=0.0 removes the glue; roles can separate.
+      - small ε (e.g. 0.01–0.2) gives a "soft" glue.
+
+    NOTE: if your A is unweighted/binary, ε should be comparable to edge weights (~1).
+    """
+    n = A_dir.shape[0]
+
+    # ensure CSR
+    A_dir = A_dir.tocsr()
+
+    if self_loop_weight == 0.0:
+        B = A_dir
+    else:
+        B = A_dir + (self_loop_weight * sp.eye(n, format="csr", dtype=A_dir.dtype))
+
+    Z = sp.csr_matrix((n, n), dtype=A_dir.dtype)
+    top = sp.hstack([Z, B], format="csr")
+    bot = sp.hstack([B.T, Z], format="csr")
+    return sp.vstack([top, bot], format="csr")
+
+
+def prime_graph_clustering_old(A_dir: sp.csr_matrix, k: int, random_state: int) -> Tuple[np.ndarray, np.ndarray]:
     """
     Spectral clustering on prime graph Laplacian.
     Returns:
@@ -357,6 +451,125 @@ def prime_graph_clustering(A_dir: sp.csr_matrix, k: int, random_state: int) -> T
     n = A_dir.shape[0]
     return labels_all[:n], labels_all[n:]
 
+
+def prime_graph_clustering_new_old(
+    A_dir: sp.csr_matrix,
+    k: int,
+    random_state: int,
+    self_loop_weight: float = 1.0,
+) -> Tuple[np.ndarray, np.ndarray]:
+    """
+    Spectral clustering on Prime lift Laplacian.
+
+    Returns:
+      labels_nonprime (original nodes)
+      labels_primecopy (prime nodes)
+    """
+    A_prime = prime_graph_adjacency(A_dir, self_loop_weight=self_loop_weight)
+    L_prime = combinatorial_laplacian(A_prime)
+    X = spectral_embed_from_laplacian(L_prime, k)
+    labels_all = kmeans_labels(X, k, random_state)
+    n = A_dir.shape[0]
+    return labels_all[:n], labels_all[n:]
+
+def prime_graph_adjacency(
+    A_dir: sp.csr_matrix,
+    eps: float = 1.0,
+    self_loop_weight: float = 1.0,
+) -> sp.csr_matrix:
+    """
+    Parameterized prime graph construction.
+
+    Let A be the (directed) adjacency on n original nodes.
+
+    Build B = eps * A + self_loop_weight * I
+
+    Then the (2n x 2n) undirected "prime graph" adjacency is:
+        A' = [[0, B],
+              [B^T, 0]]
+    """
+    n = A_dir.shape[0]
+    eps = float(eps)
+    self_loop_weight = float(self_loop_weight)
+
+    # Ensure CSR
+    A_dir = A_dir.tocsr()
+
+    B = eps * A_dir + self_loop_weight * sp.eye(n, format="csr", dtype=A_dir.dtype)
+
+    Z = sp.csr_matrix((n, n), dtype=A_dir.dtype)
+    top = sp.hstack([Z, B], format="csr")
+    bot = sp.hstack([B.T, Z], format="csr")
+    return sp.vstack([top, bot], format="csr")
+
+
+def prime_graph_clustering_new_new_old(
+    A_dir: sp.csr_matrix,
+    k: int,
+    random_state: int,
+    eps: float = 1.0,
+    self_loop_weight: float = 1.0,
+) -> Tuple[np.ndarray, np.ndarray]:
+    """
+    Spectral clustering on the parameterized prime graph Laplacian.
+
+    Returns:
+      labels_nonprime (original nodes, size n)
+      labels_primecopy (prime-copy nodes, size n)
+    """
+    A_prime = prime_graph_adjacency(A_dir, eps=eps, self_loop_weight=self_loop_weight)
+    L_prime = combinatorial_laplacian(A_prime)
+
+    X = spectral_embed_from_laplacian(L_prime, k)
+    labels_all = kmeans_labels(X, k, random_state)
+
+    n = A_dir.shape[0]
+    return labels_all[:n], labels_all[n:]
+
+def prime_graph_clustering(
+    A_dir: sp.csr_matrix,
+    k: int,
+    random_state: int,
+    eps: float = 1.0,
+    self_loop_weight: float = 1.0,
+    return_embedding: bool = False,
+    return_X: bool = False,
+) -> Tuple[np.ndarray, np.ndarray] | Tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """
+    Spectral clustering on the parameterized prime graph Laplacian.
+
+    Prime construction:
+      B = eps * A + self_loop_weight * I
+      A' = [[0, B],
+            [B^T, 0]]
+
+    Compute Laplacian L' = D' - A', take k smallest eigenvectors,
+    drop the trivial first one, and k-means cluster rows.
+
+    Returns (default):
+      labels_nonprime (original nodes, size n)
+      labels_primecopy (prime-copy nodes, size n)
+
+    If return_embedding=True or return_X=True:
+      also returns the embedding X (shape: (2n, k-1))
+    """
+    # keep backward compatibility with two spellings
+    want_X = bool(return_embedding or return_X)
+
+    A_prime = prime_graph_adjacency(A_dir, eps=eps, self_loop_weight=self_loop_weight)
+    L_prime = combinatorial_laplacian(A_prime)
+
+    # X is (2n x (k-1))
+    X = spectral_embed_from_laplacian(L_prime, k)
+    labels_all = kmeans_labels(X, k, random_state)
+
+    n = A_dir.shape[0]
+    labels_non = labels_all[:n]
+    labels_copy = labels_all[n:]
+
+    if want_X:
+        return labels_non, labels_copy, X
+    return labels_non, labels_copy
 
 def directed_chung_laplacian(A_dir: sp.csr_matrix, alpha: float = 0.85) -> sp.csr_matrix:
     """

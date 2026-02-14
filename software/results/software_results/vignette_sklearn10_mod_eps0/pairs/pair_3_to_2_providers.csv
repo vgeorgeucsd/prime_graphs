@@ -1,0 +1,16 @@
+source,edge_count
+sklearn.ensemble._gb,5
+sklearn.utils.validation,5
+sklearn.multioutput,4
+sklearn.cluster._agglomerative,3
+sklearn.cluster._mean_shift,3
+sklearn.decomposition._lda,2
+sklearn.feature_selection._variance_threshold,2
+sklearn.compose._target,2
+sklearn.cluster._spectral,2
+sklearn.preprocessing._label,2
+sklearn.manifold._spectral_embedding,2
+sklearn.datasets._kddcup99,1
+sklearn.discriminant_analysis,1
+sklearn.ensemble._hist_gradient_boosting.predictor,1
+sklearn.feature_selection,1

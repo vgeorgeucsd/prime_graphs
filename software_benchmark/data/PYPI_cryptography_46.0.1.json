@@ -1,0 +1,62 @@
+{
+  "nodes": [
+    {
+      "versionKey": {
+        "system": "PYPI",
+        "name": "cryptography",
+        "version": "46.0.1"
+      },
+      "bundled": false,
+      "relation": "SELF",
+      "errors": []
+    },
+    {
+      "versionKey": {
+        "system": "PYPI",
+        "name": "cffi",
+        "version": "2.0.0"
+      },
+      "bundled": false,
+      "relation": "DIRECT",
+      "errors": []
+    },
+    {
+      "versionKey": {
+        "system": "PYPI",
+        "name": "pycparser",
+        "version": "2.23.0"
+      },
+      "bundled": false,
+      "relation": "INDIRECT",
+      "errors": []
+    },
+    {
+      "versionKey": {
+        "system": "PYPI",
+        "name": "typing-extensions",
+        "version": "4.15.0"
+      },
+      "bundled": false,
+      "relation": "DIRECT",
+      "errors": []
+    }
+  ],
+  "edges": [
+    {
+      "fromNode": 0,
+      "toNode": 1,
+      "requirement": ">=2.0.0"
+    },
+    {
+      "fromNode": 0,
+      "toNode": 3,
+      "requirement": ">=4.13.2"
+    },
+    {
+      "fromNode": 1,
+      "toNode": 2,
+      "requirement": ""
+    }
+  ],
+  "error": ""
+}

@@ -1,0 +1,9 @@
+method,n_tf_programs,n_target_programs,eps
+prime_role_split,10,10,1.0
+baseline,10,10,1.0
+infomap,30,30,1.0
+directedlap,10,9,1.0
+baseline,10,10,0.0
+infomap,30,30,0.0
+directedlap,10,9,0.0
+prime_role_split,10,10,0.0

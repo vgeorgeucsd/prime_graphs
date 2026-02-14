@@ -1,0 +1,11 @@
+method,ari,n_overlap,note,dataset,id_col
+baseline,0.9663917949149976,309,,pandas_mod_notests_nohubs,node
+prime_nonprime,0.9240537701009222,309,,pandas_mod_notests_nohubs,node
+prime_primecopy,0.9422601264624343,309,,pandas_mod_notests_nohubs,node
+directedlap,0.653099012299163,309,,pandas_mod_notests_nohubs,node
+infomap,0.6957082787613529,309,,pandas_mod_notests_nohubs,node
+baseline,0.8383432132604334,271,,pandas_file_notests_nohubs,node
+prime_nonprime,0.8736098743483606,271,,pandas_file_notests_nohubs,node
+prime_primecopy,0.8898813737521601,271,,pandas_file_notests_nohubs,node
+directedlap,0.7234836823289655,271,,pandas_file_notests_nohubs,node
+infomap,0.3722999520695725,271,,pandas_file_notests_nohubs,node

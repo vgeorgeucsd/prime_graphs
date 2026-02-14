@@ -1,0 +1,11 @@
+TF_program,n_targets_loss_ge_0.1,n_targets_loss_ge_0.25,n_targets_loss_ge_0.5,max_frac_loss,mean_frac_loss
+TFc0,1,1,1,1.0,0.1
+TFc1,1,1,1,1.0,0.1
+TFc2,1,1,1,1.0,0.1
+TFc3,1,1,1,1.0,0.1
+TFc4,1,1,1,1.0,0.1
+TFc5,1,1,1,1.0,0.1
+TFc6,1,1,1,1.0,0.1
+TFc7,1,1,1,1.0,0.1
+TFc8,1,1,1,1.0,0.1
+TFc9,1,1,1,1.0,0.1

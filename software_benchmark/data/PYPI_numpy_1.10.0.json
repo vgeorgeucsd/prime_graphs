@@ -1,0 +1,16 @@
+{
+  "nodes": [
+    {
+      "versionKey": {
+        "system": "PYPI",
+        "name": "numpy",
+        "version": "1.10.0"
+      },
+      "bundled": false,
+      "relation": "SELF",
+      "errors": []
+    }
+  ],
+  "edges": [],
+  "error": ""
+}

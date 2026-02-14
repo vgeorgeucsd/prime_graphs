@@ -1,0 +1,16 @@
+source,edge_count
+sklearn.linear_model._stochastic_gradient,5
+sklearn.linear_model._coordinate_descent,5
+sklearn.cross_decomposition._pls,4
+sklearn.linear_model._sag,3
+sklearn.feature_extraction._dict_vectorizer,2
+sklearn.cluster._bicluster,2
+sklearn.decomposition._factor_analysis,2
+sklearn.decomposition._truncated_svd,2
+sklearn.impute._base,2
+sklearn.inspection._plot.partial_dependence,2
+sklearn.metrics._plot.det_curve,2
+sklearn.ensemble._gb_losses,1
+sklearn.metrics._plot.confusion_matrix,1
+sklearn.metrics.cluster._unsupervised,1
+sklearn.neighbors._nca,1

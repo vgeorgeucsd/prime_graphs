@@ -1,0 +1,92 @@
+{
+  "nodes": [
+    {
+      "versionKey": {
+        "system": "PYPI",
+        "name": "pandas",
+        "version": "2.3.3"
+      },
+      "bundled": false,
+      "relation": "SELF",
+      "errors": []
+    },
+    {
+      "versionKey": {
+        "system": "PYPI",
+        "name": "numpy",
+        "version": "2.4.1"
+      },
+      "bundled": false,
+      "relation": "DIRECT",
+      "errors": []
+    },
+    {
+      "versionKey": {
+        "system": "PYPI",
+        "name": "python-dateutil",
+        "version": "2.9.0.post0"
+      },
+      "bundled": false,
+      "relation": "DIRECT",
+      "errors": []
+    },
+    {
+      "versionKey": {
+        "system": "PYPI",
+        "name": "pytz",
+        "version": "2025.2.0"
+      },
+      "bundled": false,
+      "relation": "DIRECT",
+      "errors": []
+    },
+    {
+      "versionKey": {
+        "system": "PYPI",
+        "name": "six",
+        "version": "1.17.0"
+      },
+      "bundled": false,
+      "relation": "INDIRECT",
+      "errors": []
+    },
+    {
+      "versionKey": {
+        "system": "PYPI",
+        "name": "tzdata",
+        "version": "2025.3.0"
+      },
+      "bundled": false,
+      "relation": "DIRECT",
+      "errors": []
+    }
+  ],
+  "edges": [
+    {
+      "fromNode": 0,
+      "toNode": 1,
+      "requirement": ">=1.22.4"
+    },
+    {
+      "fromNode": 0,
+      "toNode": 2,
+      "requirement": ">=2.8.2"
+    },
+    {
+      "fromNode": 0,
+      "toNode": 3,
+      "requirement": ">=2020.1"
+    },
+    {
+      "fromNode": 0,
+      "toNode": 5,
+      "requirement": ">=2022.7"
+    },
+    {
+      "fromNode": 2,
+      "toNode": 4,
+      "requirement": ">=1.5"
+    }
+  ],
+  "error": ""
+}

@@ -1,0 +1,5 @@
+tag,labels_csv,n_nodes,role_consistency,role_transition_entropy,flow_edges,flow_entropy,flow_concentration_top1
+sklearn10_file,software_results/sklearn10_file_prime_vs_baselines.csv,935,1.0,0.0,20,0.6446587026805296,0.8866310160427807
+sklearn10_mod,software_results/sklearn10_mod_prime_vs_baselines.csv,845,1.0,0.0,20,0.5671822578379065,0.9076923076923077
+sklearn14_file,software_results/sklearn14_file_prime_vs_baselines.csv,1096,1.0,0.0,20,0.7329616351006758,0.8585766423357665
+sklearn14_mod,software_results/sklearn14_mod_prime_vs_baselines.csv,991,0.9919273461150353,0.02824904854506215,26,0.8317064735079758,0.8446014127144299

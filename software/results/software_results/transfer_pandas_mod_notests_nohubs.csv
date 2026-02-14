@@ -1,0 +1,6 @@
+method,ari,n_overlap,note,dataset,id_col
+baseline_cluster,0.9663917949149976,309,,pandas_mod_notests_nohubs,node
+prime_cluster_nonprime,0.9240537701009222,309,,pandas_mod_notests_nohubs,node
+prime_cluster_primecopy,0.9422601264624343,309,,pandas_mod_notests_nohubs,node
+directedlap_cluster,0.653099012299163,309,,pandas_mod_notests_nohubs,node
+infomap_cluster,0.6957082787613529,309,,pandas_mod_notests_nohubs,node

@@ -1,0 +1,13 @@
+source,target
+sklearn.setup,sklearn._build_utils
+sklearn.conftest,sklearn.utils._openmp_helpers
+sklearn.conftest,sklearn.utils.fixes
+sklearn.conftest,sklearn.externals
+sklearn.conftest,sklearn.datasets
+sklearn.conftest,sklearn._min_dependencies
+sklearn.utils._testing,sklearn.metrics
+sklearn.utils._testing,sklearn.utils.multiclass
+sklearn.utils._testing,sklearn.utils.validation
+sklearn.utils.setup,sklearn._build_utils
+sklearn.linear_model.setup,sklearn._build_utils
+sklearn.ensemble._hist_gradient_boosting.grower,sklearn.utils._openmp_helpers

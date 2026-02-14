@@ -1,0 +1,4 @@
+{"from": "PYPI:requests@2.32.5", "to": "PYPI:certifi@2026.1.4", "requirement": ">=2017.4.17", "dependencyType": ""}
+{"from": "PYPI:requests@2.32.5", "to": "PYPI:charset-normalizer@3.4.4", "requirement": "<4,>=2", "dependencyType": ""}
+{"from": "PYPI:requests@2.32.5", "to": "PYPI:idna@3.11.0", "requirement": "<4,>=2.5", "dependencyType": ""}
+{"from": "PYPI:requests@2.32.5", "to": "PYPI:urllib3@2.6.3", "requirement": "<3,>=1.21.1", "dependencyType": ""}

@@ -1,0 +1,3 @@
+{"from": "PYPI:cryptography@46.0.1", "to": "PYPI:cffi@2.0.0", "requirement": ">=2.0.0", "dependencyType": ""}
+{"from": "PYPI:cryptography@46.0.1", "to": "PYPI:typing-extensions@4.15.0", "requirement": ">=4.13.2", "dependencyType": ""}
+{"from": "PYPI:cffi@2.0.0", "to": "PYPI:pycparser@2.23.0", "requirement": "", "dependencyType": ""}

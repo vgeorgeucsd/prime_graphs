@@ -1,0 +1,16 @@
+source,edge_count
+sklearn.cluster._kmeans,6
+sklearn.linear_model._ridge,6
+sklearn.calibration,5
+sklearn.utils.estimator_checks,5
+sklearn.ensemble._stacking,4
+sklearn.ensemble._bagging,3
+sklearn.inspection._permutation_importance,3
+sklearn.metrics._plot.precision_recall_curve,3
+sklearn.ensemble._weight_boosting,2
+sklearn.datasets._california_housing,2
+sklearn.mixture._base,2
+sklearn.externals._lobpcg,2
+sklearn.datasets._base,1
+sklearn.datasets,1
+sklearn.feature_extraction._hash,1
